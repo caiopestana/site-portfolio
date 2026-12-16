@@ -442,24 +442,6 @@ body.dark-mode .btn.outline:hover {
 /* ==========================================================================
    Microinteração "Jelly Radio" nos botões do Header (Desktop)
    ========================================================================== */
-@keyframes jelly-swell {
-    0% {
-        transform: scale(1, 1);
-    }
-    28% {
-        transform: scale(1.13, 0.91);
-    }
-    55% {
-        transform: scale(1.03, 1.11);
-    }
-    78% {
-        transform: scale(1.09, 1.04);
-    }
-    100% {
-        transform: scale(1.07, 1.07);
-    }
-}
-
 @media (min-width: 901px) and (hover: hover) {
     .bottom-buttons {
         align-items: center;
@@ -477,11 +459,10 @@ body.dark-mode .btn.outline:hover {
             box-shadow 0.28s ease;
     }
 
-    /* Botão ativo/hover: efeito jelly (expande largo -> alto -> assenta) */
+    /* Botão ativo/hover sem animação elástica, apenas destaque suave */
     .bottom-buttons .btn.outline:hover,
     .bottom-buttons .btn.outline:focus-visible {
         z-index: 2;
-        animation: jelly-swell 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
 
@@ -492,7 +473,6 @@ body.dark-mode .btn.outline:hover {
 
     /* Clique tátil (squash) */
     .bottom-buttons .btn.outline:active {
-        animation: none;
         transform: scale(1.02, 0.91);
         transition-duration: 0.12s;
     }
@@ -524,7 +504,6 @@ body.dark-mode .btn.outline:hover {
     .bottom-buttons .btn.outline:hover,
     .bottom-buttons .btn.outline:focus-visible,
     .bottom-buttons .btn.outline:active {
-        animation: none !important;
         transform: none !important;
     }
 }
