@@ -461,7 +461,137 @@ body.dark-mode .btn.outline:hover {
     position: relative;
 }
 
-.sidebar::after,
+.sidebar::after {
+    display: none;
+}
+
+/* Gradual Blur progressivo em camadas (topo e base) para a Sidebar */
+.sidebar-gradual-blur {
+    position: absolute;
+    left: 0;
+    right: 24px;
+    height: 68px;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.28s ease;
+}
+
+.sidebar-gradual-blur.is-top {
+    top: 0;
+    background: linear-gradient(
+        to bottom,
+        var(--bg-card) 0%,
+        rgba(249, 248, 246, 0.55) 40%,
+        rgba(249, 248, 246, 0) 100%
+    );
+}
+
+.sidebar-gradual-blur.is-bottom {
+    bottom: 0;
+    background: linear-gradient(
+        to top,
+        var(--bg-card) 0%,
+        rgba(249, 248, 246, 0.55) 40%,
+        rgba(249, 248, 246, 0) 100%
+    );
+}
+
+body.dark-mode .sidebar-gradual-blur.is-top {
+    background: linear-gradient(
+        to bottom,
+        var(--bg-card) 0%,
+        rgba(27, 27, 27, 0.55) 40%,
+        rgba(27, 27, 27, 0) 100%
+    );
+}
+
+body.dark-mode .sidebar-gradual-blur.is-bottom {
+    background: linear-gradient(
+        to top,
+        var(--bg-card) 0%,
+        rgba(27, 27, 27, 0.55) 40%,
+        rgba(27, 27, 27, 0) 100%
+    );
+}
+
+.sidebar-gradual-blur span {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+/* Camadas progressivas de blur — Topo (mais forte na borda superior) */
+.sidebar-gradual-blur.is-top span:nth-child(1) {
+    backdrop-filter: blur(0.75px);
+    -webkit-backdrop-filter: blur(0.75px);
+    mask-image: linear-gradient(to top, transparent 0%, #000 30%, #000 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 30%, #000 100%);
+}
+.sidebar-gradual-blur.is-top span:nth-child(2) {
+    backdrop-filter: blur(1.75px);
+    -webkit-backdrop-filter: blur(1.75px);
+    mask-image: linear-gradient(to top, transparent 15%, #000 45%, #000 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 15%, #000 45%, #000 100%);
+}
+.sidebar-gradual-blur.is-top span:nth-child(3) {
+    backdrop-filter: blur(3.25px);
+    -webkit-backdrop-filter: blur(3.25px);
+    mask-image: linear-gradient(to top, transparent 35%, #000 65%, #000 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 35%, #000 65%, #000 100%);
+}
+.sidebar-gradual-blur.is-top span:nth-child(4) {
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    mask-image: linear-gradient(to top, transparent 55%, #000 82%, #000 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 55%, #000 82%, #000 100%);
+}
+.sidebar-gradual-blur.is-top span:nth-child(5) {
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    mask-image: linear-gradient(to top, transparent 72%, #000 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 72%, #000 100%);
+}
+
+/* Camadas progressivas de blur — Base (mais forte na borda inferior) */
+.sidebar-gradual-blur.is-bottom span:nth-child(1) {
+    backdrop-filter: blur(0.75px);
+    -webkit-backdrop-filter: blur(0.75px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+}
+.sidebar-gradual-blur.is-bottom span:nth-child(2) {
+    backdrop-filter: blur(1.75px);
+    -webkit-backdrop-filter: blur(1.75px);
+    mask-image: linear-gradient(to bottom, transparent 15%, #000 45%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 45%, #000 100%);
+}
+.sidebar-gradual-blur.is-bottom span:nth-child(3) {
+    backdrop-filter: blur(3.25px);
+    -webkit-backdrop-filter: blur(3.25px);
+    mask-image: linear-gradient(to bottom, transparent 35%, #000 65%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 65%, #000 100%);
+}
+.sidebar-gradual-blur.is-bottom span:nth-child(4) {
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    mask-image: linear-gradient(to bottom, transparent 55%, #000 82%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 55%, #000 82%, #000 100%);
+}
+.sidebar-gradual-blur.is-bottom span:nth-child(5) {
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    mask-image: linear-gradient(to bottom, transparent 72%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 72%, #000 100%);
+}
+
+.sidebar.is-scrolled-top .sidebar-gradual-blur.is-top {
+    opacity: 0;
+}
+
+.sidebar.is-scrolled-end .sidebar-gradual-blur.is-bottom {
+    opacity: 0;
+}
+
 .carreira-section::after {
     content: '';
     position: absolute;
@@ -484,7 +614,6 @@ body.dark-mode .btn.outline:hover {
     transition: opacity 0.25s ease;
 }
 
-body.dark-mode .sidebar::after,
 body.dark-mode .carreira-section::after {
     background: linear-gradient(
         to bottom,
@@ -494,7 +623,6 @@ body.dark-mode .carreira-section::after {
     );
 }
 
-.sidebar.is-scrolled-end::after,
 .carreira-section.is-scrolled-end::after {
     opacity: 0;
 }
@@ -1381,7 +1509,11 @@ body.dark-mode .timeline-card .online-status {
         padding-bottom: 28px;
     }
 
-    .sidebar::after,
+    .sidebar-gradual-blur {
+        right: 18px;
+        height: 58px;
+    }
+
     .carreira-section::after {
         right: 18px;
         height: 48px;
@@ -1802,6 +1934,7 @@ body.dark-mode .timeline-card .online-status {
         width: 100% !important;
     }
 
+    .sidebar-gradual-blur,
     .sidebar::after {
         display: none !important;
     }
