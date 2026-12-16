@@ -95,10 +95,7 @@
             </header>
 
             <div class="main-layout">
-                <aside class="card sidebar is-scrolled-top">
-                    <div class="sidebar-gradual-blur is-top" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
+                <aside class="card sidebar">
                     <div class="sidebar-scroll-area">
 
                         <section class="section-block">
@@ -191,9 +188,6 @@
                                     class="ph ph-linkedin-logo"></i></a>
                         </div>
                     </div>
-                    <div class="sidebar-gradual-blur is-bottom" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
                 </aside>
 
                 <main class="content-area">
@@ -267,13 +261,9 @@
                         </div>
                     </section>
 
-                    <section class="card carreira-section is-scrolled-top">
+                    <section class="card carreira-section">
                         <h3 class="section-title" data-pt="CARREIRA" data-en="CAREER">CARREIRA</h3>
-                        <div class="timeline-scroll-wrapper">
-                            <div class="sidebar-gradual-blur is-top" aria-hidden="true">
-                                <span></span><span></span><span></span><span></span><span></span>
-                            </div>
-                            <div class="timeline-container" role="list">
+                        <div class="timeline-container" role="list">
                             <div class="timeline-line" aria-hidden="true"></div>
 
                             <div class="timeline-item is-current" role="button" tabindex="0" aria-label="TECJATO | FEBRATEC - Analista de Marketing, Ago 2026 até Atual">
@@ -368,10 +358,6 @@
                                 <div class="timeline-point" aria-hidden="true"></div>
                             </div>
                         </div>
-                        <div class="sidebar-gradual-blur is-bottom" aria-hidden="true">
-                            <span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                    </div>
                     </section>
                 </main>
             </div>
@@ -1430,27 +1416,6 @@
         // Inicia a verificação e agenda o ciclo contínuo
         fetchSpotifyStatus();
         setInterval(fetchSpotifyStatus, LASTFM_CONFIG.pollInterval);
-
-        // Controle do efeito gradual-blur (topo e base) nas seções com scroll interno (Sidebar e Carreira)
-        function setupBottomScrollFade(scrollSelector, parentSelector) {
-            const scrollEl = document.querySelector(scrollSelector);
-            const parentEl = document.querySelector(parentSelector);
-            if (!scrollEl || !parentEl) return;
-
-            const updateFadeState = () => {
-                const isAtTop = scrollEl.scrollTop <= 4;
-                const isAtBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 6;
-                parentEl.classList.toggle('is-scrolled-top', isAtTop);
-                parentEl.classList.toggle('is-scrolled-end', isAtBottom);
-            };
-
-            scrollEl.addEventListener('scroll', updateFadeState, { passive: true });
-            window.addEventListener('resize', updateFadeState);
-            updateFadeState();
-        }
-
-        setupBottomScrollFade('.sidebar-scroll-area', '.sidebar');
-        setupBottomScrollFade('.timeline-container', '.carreira-section');
     </script>
 </body>
 

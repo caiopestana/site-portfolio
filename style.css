@@ -461,139 +461,7 @@ body.dark-mode .btn.outline:hover {
     position: relative;
 }
 
-.sidebar::after {
-    display: none;
-}
-
-/* Gradual Blur progressivo em camadas (topo e base) para a Sidebar */
-.sidebar-gradual-blur {
-    position: absolute;
-    left: 0;
-    right: 24px;
-    height: 68px;
-    pointer-events: none;
-    z-index: 4;
-    transition: opacity 0.28s ease;
-}
-
-.sidebar-gradual-blur.is-top {
-    top: 0;
-    background: linear-gradient(
-        to bottom,
-        var(--bg-card) 0%,
-        rgba(249, 248, 246, 0.55) 40%,
-        rgba(249, 248, 246, 0) 100%
-    );
-}
-
-.sidebar-gradual-blur.is-bottom {
-    bottom: 0;
-    background: linear-gradient(
-        to top,
-        var(--bg-card) 0%,
-        rgba(249, 248, 246, 0.55) 40%,
-        rgba(249, 248, 246, 0) 100%
-    );
-}
-
-body.dark-mode .sidebar-gradual-blur.is-top {
-    background: linear-gradient(
-        to bottom,
-        var(--bg-card) 0%,
-        rgba(27, 27, 27, 0.55) 40%,
-        rgba(27, 27, 27, 0) 100%
-    );
-}
-
-body.dark-mode .sidebar-gradual-blur.is-bottom {
-    background: linear-gradient(
-        to top,
-        var(--bg-card) 0%,
-        rgba(27, 27, 27, 0.55) 40%,
-        rgba(27, 27, 27, 0) 100%
-    );
-}
-
-.sidebar-gradual-blur span {
-    position: absolute;
-    inset: 0;
-    display: block;
-}
-
-/* Camadas progressivas de blur — Topo (mais forte na borda superior) */
-.sidebar-gradual-blur.is-top span:nth-child(1) {
-    backdrop-filter: blur(0.75px);
-    -webkit-backdrop-filter: blur(0.75px);
-    mask-image: linear-gradient(to top, transparent 0%, #000 30%, #000 100%);
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 30%, #000 100%);
-}
-.sidebar-gradual-blur.is-top span:nth-child(2) {
-    backdrop-filter: blur(1.75px);
-    -webkit-backdrop-filter: blur(1.75px);
-    mask-image: linear-gradient(to top, transparent 15%, #000 45%, #000 100%);
-    -webkit-mask-image: linear-gradient(to top, transparent 15%, #000 45%, #000 100%);
-}
-.sidebar-gradual-blur.is-top span:nth-child(3) {
-    backdrop-filter: blur(3.25px);
-    -webkit-backdrop-filter: blur(3.25px);
-    mask-image: linear-gradient(to top, transparent 35%, #000 65%, #000 100%);
-    -webkit-mask-image: linear-gradient(to top, transparent 35%, #000 65%, #000 100%);
-}
-.sidebar-gradual-blur.is-top span:nth-child(4) {
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    mask-image: linear-gradient(to top, transparent 55%, #000 82%, #000 100%);
-    -webkit-mask-image: linear-gradient(to top, transparent 55%, #000 82%, #000 100%);
-}
-.sidebar-gradual-blur.is-top span:nth-child(5) {
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-    mask-image: linear-gradient(to top, transparent 72%, #000 100%);
-    -webkit-mask-image: linear-gradient(to top, transparent 72%, #000 100%);
-}
-
-/* Camadas progressivas de blur — Base (mais forte na borda inferior) */
-.sidebar-gradual-blur.is-bottom span:nth-child(1) {
-    backdrop-filter: blur(0.75px);
-    -webkit-backdrop-filter: blur(0.75px);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
-}
-.sidebar-gradual-blur.is-bottom span:nth-child(2) {
-    backdrop-filter: blur(1.75px);
-    -webkit-backdrop-filter: blur(1.75px);
-    mask-image: linear-gradient(to bottom, transparent 15%, #000 45%, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 45%, #000 100%);
-}
-.sidebar-gradual-blur.is-bottom span:nth-child(3) {
-    backdrop-filter: blur(3.25px);
-    -webkit-backdrop-filter: blur(3.25px);
-    mask-image: linear-gradient(to bottom, transparent 35%, #000 65%, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 65%, #000 100%);
-}
-.sidebar-gradual-blur.is-bottom span:nth-child(4) {
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    mask-image: linear-gradient(to bottom, transparent 55%, #000 82%, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 55%, #000 82%, #000 100%);
-}
-.sidebar-gradual-blur.is-bottom span:nth-child(5) {
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-    mask-image: linear-gradient(to bottom, transparent 72%, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 72%, #000 100%);
-}
-
-.sidebar.is-scrolled-top .sidebar-gradual-blur.is-top,
-.carreira-section.is-scrolled-top .sidebar-gradual-blur.is-top {
-    opacity: 0;
-}
-
-.sidebar.is-scrolled-end .sidebar-gradual-blur.is-bottom,
-.carreira-section.is-scrolled-end .sidebar-gradual-blur.is-bottom {
-    opacity: 0;
-}
-
+.sidebar::after,
 .carreira-section::after {
     display: none;
 }
@@ -604,7 +472,7 @@ body.dark-mode .sidebar-gradual-blur.is-bottom {
     gap: 28px;
     margin-right: -20px;
     padding-right: 20px;
-    padding-bottom: 28px;
+    padding-bottom: 8px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
@@ -1158,27 +1026,13 @@ body.dark-mode .projeto-cta {
     flex-shrink: 0;
 }
 
-.timeline-scroll-wrapper {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    margin-right: -20px;
-    overflow: hidden;
-}
-
-.timeline-scroll-wrapper .sidebar-gradual-blur {
-    right: 16px;
-}
-
 .timeline-container {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    margin: 0;
-    padding: 4px 20px 28px 0;
+    margin: 0 -20px 0 0;
+    padding: 4px 20px 4px 0;
     gap: 10px;
     flex: 1;
     min-height: 0;
@@ -1491,17 +1345,7 @@ body.dark-mode .timeline-card .online-status {
         gap: 22px;
         margin-right: -14px;
         padding-right: 14px;
-        padding-bottom: 28px;
-    }
-
-    .sidebar-gradual-blur {
-        right: 18px;
-        height: 58px;
-    }
-
-    .carreira-section::after {
-        right: 18px;
-        height: 48px;
+        padding-bottom: 8px;
     }
 
     .content-area {
@@ -1549,17 +1393,9 @@ body.dark-mode .timeline-card .online-status {
         padding: 18px 24px !important;
     }
 
-    .timeline-scroll-wrapper {
-        margin-right: -14px;
-    }
-
-    .timeline-scroll-wrapper .sidebar-gradual-blur {
-        right: 14px;
-    }
-
     .timeline-container {
-        padding: 4px 14px 28px 0;
-        margin: 0;
+        padding: 4px 14px 4px 0;
+        margin: 0 -14px 0 0;
         width: auto;
         gap: 10px;
         overflow-y: auto !important;
@@ -1927,14 +1763,8 @@ body.dark-mode .timeline-card .online-status {
         width: 100% !important;
     }
 
-    .sidebar-gradual-blur,
     .sidebar::after {
         display: none !important;
-    }
-
-    .timeline-scroll-wrapper {
-        margin-right: 0 !important;
-        overflow: visible !important;
     }
 
     .sidebar-scroll-area {
