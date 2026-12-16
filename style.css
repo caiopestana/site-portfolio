@@ -4020,15 +4020,30 @@ body.fade-out-active {
    ========================================================================== */
 
 .project-title-area.is-editorial {
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 24px;
     flex-wrap: wrap;
 }
 
+.project-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .project-title-area.is-editorial h1 {
-    max-width: 22ch;
+    max-width: none;
     font-size: clamp(32px, 4.2vw, 44px);
     line-height: 1.08;
+}
+
+.project-subtitle {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    color: var(--text-accent);
+    margin: 0;
 }
 
 .project-lead {
