@@ -207,10 +207,13 @@
                                 <div class="projetos-page">
                                     <a href="projeto-imersao-ia.html" class="projeto-card">
                                         <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
-                                            <img loading="lazy" decoding="async" src="assets/projetos/projeto_4/1_Capa 1.webp" alt="Capa do projeto Imersão em IA">
+                                            <div class="projeto-cover-placeholder">
+                                                <span class="projeto-cover-kicker" data-pt="STACKX · PMM" data-en="STACKX · PMM">STACKX · PMM</span>
+                                                <span class="projeto-cover-title" data-pt="Imersão em IA" data-en="AI Immersion">Imersão em IA</span>
+                                            </div>
                                         </div>
                                         <div class="projeto-info">
-                                            <span class="projeto-category" data-pt="Branding e website" data-en="Branding & website">Branding e website</span>
+                                            <span class="projeto-category" data-pt="Product Marketing" data-en="Product Marketing">Product Marketing</span>
                                         </div>
                                     </a>
                                     <a href="projeto-stackx.html" class="projeto-card">
@@ -893,7 +896,7 @@
         let currentSlide = 0;
 
         function getTotalSlides() {
-            return projetosTrack ? projetosTrack.querySelectorAll('.projetos-page').length : 0;
+            return projetosTrack ? projetosTrack.querySelectorAll('.projetos-page').length : 1;
         }
 
         function updateCarousel(index) {

@@ -4014,3 +4014,191 @@ body.fade-out-active {
         max-width: 160px !important;
     }
 }
+
+/* ==========================================================================
+   Estilos para Cases de Product Marketing / Estudos de Caso com Dados
+   ========================================================================== */
+
+.project-title-area.is-editorial {
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.project-title-area.is-editorial h1 {
+    max-width: 22ch;
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.08;
+}
+
+.project-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 72ch;
+    margin-bottom: 32px;
+}
+
+.project-ficha-grid {
+    margin-bottom: 16px;
+}
+
+.project-vision-content ul,
+.project-vision-content ol {
+    padding-left: 22px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project-vision-content li {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.project-vision-content li::marker {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.project-note {
+    font-size: 14px;
+    color: var(--text-muted) !important;
+    font-style: italic;
+}
+
+.project-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-card);
+    margin: 4px 0;
+}
+
+.project-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-table.is-compact {
+    min-width: 300px;
+}
+
+.project-table caption {
+    text-align: left;
+    padding: 14px 18px 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-table th,
+.project-table td {
+    padding: 13px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.project-table thead th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+body.dark-mode .project-table thead th {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.project-table tbody th {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.project-table tbody tr:last-child th,
+.project-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.project-table tr.is-highlight th,
+.project-table tr.is-highlight td {
+    color: var(--text-accent);
+    font-weight: 600;
+    background-color: rgba(162, 213, 198, 0.14);
+}
+
+body:not(.dark-mode) .project-table tr.is-highlight th,
+body:not(.dark-mode) .project-table tr.is-highlight td {
+    color: #1B4D3E;
+    background-color: #EBF5F0;
+}
+
+/* Capa tipográfica temporária para projetos sem imagem ainda */
+.projeto-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 24px;
+    gap: 6px;
+    background: linear-gradient(135deg, #1b2420 0%, #141917 100%);
+    color: #F9F8F6;
+    transition: transform 0.35s ease;
+}
+
+body:not(.dark-mode) .projeto-cover-placeholder {
+    background: linear-gradient(135deg, #EBF5F0 0%, #D9EDE4 100%);
+    color: #111111;
+}
+
+.projeto-card:hover .projeto-cover-placeholder {
+    transform: scale(1.03);
+}
+
+.projeto-cover-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-accent);
+}
+
+body:not(.dark-mode) .projeto-cover-kicker {
+    color: #1B4D3E;
+}
+
+.projeto-cover-title {
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 900px) {
+    .project-title-area.is-editorial {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .project-lead {
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .project-table th,
+    .project-table td {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+}
