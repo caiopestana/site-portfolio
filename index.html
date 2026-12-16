@@ -203,8 +203,16 @@
                         </div>
                         <div class="projetos-slider-container">
                             <div class="projetos-slider-track" id="projetos-track">
-                                <!-- Página 1: StackX e Mentor.ia -->
+                                <!-- Página 1: Imersão em IA e StackX -->
                                 <div class="projetos-page">
+                                    <a href="projeto-imersao-ia.html" class="projeto-card">
+                                        <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
+                                            <img loading="lazy" decoding="async" src="assets/projetos/projeto_4/1_Capa 1.webp" alt="Capa do projeto Imersão em IA">
+                                        </div>
+                                        <div class="projeto-info">
+                                            <span class="projeto-category" data-pt="Branding e website" data-en="Branding & website">Branding e website</span>
+                                        </div>
+                                    </a>
                                     <a href="projeto-stackx.html" class="projeto-card">
                                         <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
                                             <img loading="lazy" decoding="async" src="assets/projetos/projeto_4/1_Capa 1.webp" alt="Capa do projeto StackX">
@@ -213,6 +221,10 @@
                                             <span class="projeto-category" data-pt="Branding e website" data-en="Branding & website">Branding e website</span>
                                         </div>
                                     </a>
+                                </div>
+
+                                <!-- Página 2: Mentor.ia e Conexão.IA -->
+                                <div class="projetos-page">
                                     <a href="projeto-mentor.html" class="projeto-card">
                                         <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
                                             <img loading="lazy" decoding="async" src="assets/projetos/projeto_2/1_Capa.webp" alt="Capa do projeto Mentor.ia">
@@ -221,10 +233,6 @@
                                             <span class="projeto-category" data-pt="Identidade visual e landing page" data-en="Visual identity & landing page">Identidade visual e landing page</span>
                                         </div>
                                     </a>
-                                </div>
-
-                                <!-- Página 2: Conexão.IA e Trueleven -->
-                                <div class="projetos-page">
                                     <a href="projeto-conexao.html" class="projeto-card">
                                         <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
                                             <img loading="lazy" decoding="async" src="assets/projetos/projeto_3/1_Capa.webp" alt="Capa do projeto Conexão.IA">
@@ -233,6 +241,10 @@
                                             <span class="projeto-category" data-pt="Identidade visual e website" data-en="Visual identity & website">Identidade visual e website</span>
                                         </div>
                                     </a>
+                                </div>
+
+                                <!-- Página 3: Trueleven -->
+                                <div class="projetos-page">
                                     <a href="projeto-trueleven.html" class="projeto-card">
                                         <div class="projeto-cover" data-tooltip-pt="Ver projeto" data-tooltip-en="View project" data-tooltip="Ver projeto">
                                             <img loading="lazy" decoding="async" src="assets/projetos/projeto_1/1_Capa.webp" alt="Capa do projeto Trueleven">
@@ -881,7 +893,7 @@
         let currentSlide = 0;
 
         function getTotalSlides() {
-            return 2;
+            return projetosTrack ? projetosTrack.querySelectorAll('.projetos-page').length : 0;
         }
 
         function updateCarousel(index) {
