@@ -440,7 +440,7 @@ body.dark-mode .btn.outline:hover {
 }
 
 /* ==========================================================================
-   Microinteração "Jelly Radio" nos botões do Header (Desktop)
+   Microinteração "Jelly Radio" nos botões do Header (Desktop - apenas no clique)
    ========================================================================== */
 @media (min-width: 901px) and (hover: hover) {
     .bottom-buttons {
@@ -455,54 +455,33 @@ body.dark-mode .btn.outline:hover {
             transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
             background-color 0.22s ease,
             color 0.22s ease,
-            border-color 0.22s ease,
-            box-shadow 0.28s ease;
+            border-color 0.22s ease;
     }
 
-    /* Botão ativo/hover sem animação elástica, apenas destaque suave */
-    .bottom-buttons .btn.outline:hover,
-    .bottom-buttons .btn.outline:focus-visible {
-        z-index: 2;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-    }
-
-    body.dark-mode .bottom-buttons .btn.outline:hover,
-    body.dark-mode .bottom-buttons .btn.outline:focus-visible {
-        box-shadow: 0 6px 20px rgba(162, 213, 198, 0.2);
-    }
-
-    /* Clique tátil (squash) */
     .bottom-buttons .btn.outline:active {
-        transform: scale(1.02, 0.91);
-        transition-duration: 0.12s;
+        z-index: 2;
     }
 
-    /* Vizinhos empurrados suavemente para fora com física elástica */
-    .bottom-buttons .btn.outline:has(~ .btn.outline:hover),
-    .bottom-buttons .btn.outline:has(~ .btn.outline:focus-visible) {
+    /* Vizinhos empurrados suavemente para fora apenas ao clicar */
+    .bottom-buttons .btn.outline:has(~ .btn.outline:active) {
         transform: translateX(-5px) scale(0.96);
     }
 
-    .bottom-buttons .btn.outline:has(+ .btn.outline:hover),
-    .bottom-buttons .btn.outline:has(+ .btn.outline:focus-visible) {
+    .bottom-buttons .btn.outline:has(+ .btn.outline:active) {
         transform: translateX(-9px) scale(0.94, 0.97);
     }
 
-    .bottom-buttons .btn.outline:hover ~ .btn.outline,
-    .bottom-buttons .btn.outline:focus-visible ~ .btn.outline {
+    .bottom-buttons .btn.outline:active ~ .btn.outline {
         transform: translateX(5px) scale(0.96);
     }
 
-    .bottom-buttons .btn.outline:hover + .btn.outline,
-    .bottom-buttons .btn.outline:focus-visible + .btn.outline {
+    .bottom-buttons .btn.outline:active + .btn.outline {
         transform: translateX(9px) scale(0.94, 0.97);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .bottom-buttons .btn.outline,
-    .bottom-buttons .btn.outline:hover,
-    .bottom-buttons .btn.outline:focus-visible,
     .bottom-buttons .btn.outline:active {
         transform: none !important;
     }
